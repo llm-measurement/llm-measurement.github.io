@@ -1,0 +1,44 @@
+<article class="study">
+<p>In a public trace of 233 Claude Code sessions, one session used more than 1% of all 12.7 billion recorded tokens in a single hour.</p>
+<p>Finding heavy sessions is trivial when you only have 233 of them. Keep one counter per session in memory, sort at the end, and you're done. That breaks down on a real LLM gateway, where millions of users, subagents, prompts, and hourly windows pass through over time. Keeping an exact counter per key blows up memory and telemetry cardinality, and pushes raw identifiers into pipelines where they don't belong.</p>
+<p>So here is the practical question: if you cap yourself at 256 counters and never store a raw session ID, what can you still say for sure about who is burning your budget?</p>
+<p>Even when keys outnumber counters four to one, a 5.4 KB sketch from <a href="https://github.com/llm-measurement/llm-sketchkit">llm-sketchkit 0.4.0</a> can still isolate the heaviest hour with no false alarms.</p>
+<h2 id="the-trace">The trace</h2>
+<p>The data is <a href="https://huggingface.co/datasets/semianalysisai/cc-traces-weka-061526/tree/42610fc7">SemiAnalysis's public Claude Code trace</a> (Apache-2.0, revision 42610fc7). It has 233 sessions and 60,996 model requests: 38,529 from the main agent and 22,467 from subagents, which I count under their parent session. Together they record 12,690,904,207 tokens of input and output.</p>
+<p>Everything runs through llm-sketchkit 0.4.0's frequent-items sketch in its smallest profile, which keeps 256 counters. Each key is hashed with a keyed hash before insertion, so the sketch never sees a raw session ID.</p>
+<h2 id="whole-sessions">Whole sessions: exact, but incomplete</h2>
+<p>With 233 sessions and 256 counters, every session fits with room to spare. The sketch never has to evict anyone, so every total comes out exact.</p>
+<p>That tells you who spent the tokens, not when they spent them. Did a few sessions get stuck in tight loops and burn through budgets in an hour, or did they just run for a long time? Splitting the trace by time answers that question, and finally gives the sketch more keys than counters.</p>
+<h2 id="session-hours">Session-hours: four times more keys than counters</h2>
+<p>Splitting each session into the hours it was active gives 1,028 session-hours, four times the sketch's 256 counters. Now the sketch has to drop keys and reuse counters as the stream goes by.</p>
+<p>Once keys get evicted, you no longer get exact counts. What you get instead is a guaranteed interval [lower, upper] for every key, with the true total always sitting inside it. The width of that interval is at most the total weight divided by the number of counters (W/k). On this trace, that worst-case width is 12,690,904,207 / 256, or about 49.6 million tokens.</p>
+<p>On the session-hour pass, all 1,028 exact totals landed inside their intervals. The widest interval was 32,068,603 tokens, well inside the 49.6 million bound, and the serialized sketch took 5,423 bytes.</p>
+<h2 id="hourly-view">What the hourly view showed</h2>
+<p>The hourly view mostly flattens out: the top ten session-hours hold only 7.95% of all tokens. No single hour dominates the trace.</p>
+<p>One hour did stand out. Before running the trace, I set the heavy-hitter threshold at 1% of all tokens, about 126.9 million. Session session-522ce474cef00c21, in its first trace hour, came back with an interval of 153,733,403 to 185,802,006 tokens.</p>
+<p>Because its lower bound of 153.7 million clears the 126.9 million threshold on its own, the script can name it as a heavy hitter with certainty, without an exact count. Checking against a separate exact counter confirms its true total was 161,751,921 tokens, and that no other session-hour crossed 1%.</p>
+<p>Flagging on the lower bound guarantees no false alarms, and on this trace, no misses either. In general, a real heavy hitter whose lower bound sits below the threshold can be missed. If you cannot afford to miss one, you flag on the upper bound instead, which never misses a true heavy hitter even though it may include a few extras (<a href="https://datasketches.apache.org/docs/Frequency/FrequentItemsOverview.html">Apache DataSketches</a> calls this "no false negatives" mode).</p>
+<h2 id="why-an-interval">Why an interval instead of a single number</h2>
+<p>Approximate counters usually hand back one estimate. The problem is that a single estimate can move with the order of the data. If you wire alerts, rate limits, or cost checks to a number that shifts with arrival order, you end up chasing noisy alerts.</p>
+<p>llm-sketchkit builds on Misra and Gries' 1982 frequent-items algorithm, extended to weighted updates so each request adds its token count. When all k counters are full, the sketch shrinks active counters to make room for new keys. Their proof shows that across a stream of total weight W, that shrinking can take at most W/k from any one key, however the data arrives. Whatever is left in a counter is a guaranteed lower bound, and adding back the most that could have been taken gives a guaranteed upper bound.</p>
+<p>Because llm-sketchkit exposes both bounds (the same convention Apache DataSketches uses), you can pick the rule that fits your system: flag on the lower bound when you want zero false alarms, or flag on the upper bound when you want zero misses.</p>
+<h2 id="try-it">Try it</h2>
+<p>Once you have downloaded the SemiAnalysis trace, you can reproduce both views from a clone of the repository with Python 3.11 or later:</p>
+<pre><code class="language-sh">git clone https://github.com/llm-measurement/llm-sketchkit &amp;&amp; cd llm-sketchkit
+python3 -m venv .venv
+.venv/bin/python -m pip install llm-sketchkit==0.4.0 protobuf==6.33.5
+.venv/bin/python examples/heavy-hitters/trace_sessions.py --trace traces.jsonl --out sessions-run
+.venv/bin/python examples/heavy-hitters/trace_session_hours.py --trace traces.jsonl --out session-hours-run
+</code></pre>
+<p>The scripts, their tests, the full README steps, and the exact run record live in <a href="https://github.com/llm-measurement/llm-sketchkit/tree/main/examples/heavy-hitters/">examples/heavy-hitters/</a> in the llm-sketchkit repository. The scripts refuse to write any output unless the trace's SHA-256 matches.</p>
+<p>To try the sketches without downloading anything, open the <a href="https://colab.research.google.com/github/llm-measurement/llm-sketchkit/blob/main/examples/colab/who-burned-the-tokens.ipynb">Colab notebook</a>: three days of synthetic agent requests, the exact answer next to the sketched one, and a demand curve checked against this same trace. I'll walk through it live at PyData Global on December 10.</p>
+<h2 id="what-the-numbers-mean">What the numbers mean</h2>
+<ul>
+<li>This is one public trace, run on one machine (Apple M4 Max, Python 3.14.2). Two runs produced byte-identical output, and a separate exact counter agrees with every total.</li>
+<li>The trace is a selection of sessions published by SemiAnalysis, not a random sample of Claude Code use.</li>
+<li>Input tokens are the trace's recorded counts, which it reconstructs from 64-token blocks. Trace hours count from the start of the trace, not calendar hours.</li>
+<li>Token counts are volume, not cost. Input, output and cached tokens are priced very differently, so a heavy-hitter list by tokens is not a cost ranking.</li>
+<li>Keys are keyed hashes. This demo uses a published key so anyone can reproduce the aliases, which means the aliases here are reproducible labels and protect nothing. A deployment uses its own secret key.</li>
+<li>The bounds are deterministic for this sketch. They describe this trace only, and say nothing about how much of the work was useful.</li>
+</ul>
+</article>
