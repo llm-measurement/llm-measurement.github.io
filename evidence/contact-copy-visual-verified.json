@@ -1,15 +1,15 @@
 {
   "method": "Installed Chromium; all pages/assets served through local interception; candidate and baseline Plausible stubbed before page scripts; every external request aborted, including the real tracker, with zero external requests completed. All pages at 1366/390/320px with synthetic private query/hash markers. Native button Enter/Space and contact Enter activation, exact mocked clipboard text for every command, explicit query/hash-free Plausible url option and path-only props, unchanged published blocks and input-first introduction/palette/typography, contrast >=4.5 including opened folds, hover, dark-system light palette, closed security notes, no horizontal overflow. Clipboard OS integration and live analytics delivery are not exercised.",
-  "baselineCommit": "94862c3ce4b2fae06b45d0ee8871faa0073b2a6e",
+  "baselineCommit": "223cba16556df56a54cfafe1cac56b3b3c207a02",
   "newPageMethod": "New guides verify input-first ordering against the existing LiteLLM guide. Studies verify their own title, article/math/fold/code or index-link structure, with shared palette and typography checked against the home page. No historical article-intro comparison is claimed for a new page.",
   "files": {
     "assets/site.css": "86c0f6e7d44b9d7f529eaa4e2de55f6a8a26d4c47b8d85ffb1a1eceecea3433c",
     "assets/site.js": "25b270bb08ebce9b6ffb5a717efa1fcd261e442595e28e1900ca75256dde066a",
     "docs/assets/site.css": "86c0f6e7d44b9d7f529eaa4e2de55f6a8a26d4c47b8d85ffb1a1eceecea3433c",
     "docs/assets/site.js": "25b270bb08ebce9b6ffb5a717efa1fcd261e442595e28e1900ca75256dde066a",
-    "pages.json": "c6592872d5e571534b407c29755ff0687b36b5cbef154fd8f561095fc9c2f816",
-    "pages/index.html": "c190a34100f4d3962547897833085a5f4dbe9b082ffb58132fd2fa554d20ae0f",
-    "docs/index.html": "a24ca6f763db6744fd591f695e40fa09f2d705d08696290864f29f8433b0659b",
+    "pages.json": "80408ebfff961d47623628a1ec0f6f00eca332670a27d58e5e460525d3473cef",
+    "pages/index.html": "d8f3c785c1d6adeb2a0e3fedcd918d3fd489e6be2f4b2c53142d1b7876749d96",
+    "docs/index.html": "f51d97ce0313a80fd7add42557d069970461d815b5c7935e9aaf3f0bcc49557f",
     "pages/token-spike.html": "67df66f18c57ecd5b1a904141d007807dc7da4969175861eb6a96942b21b8d5e",
     "docs/token-spike.html": "a4896e08dfd78a4df3cce8be0dd9e56b83ca2e76966be672d2df2103f7b9367e",
     "pages/tokenmaxxing.html": "06ae1297a7f70cdec1540f76ffae779d419ffcc9e5e80aa3d4202dc31c4d38df",
@@ -42,12 +42,14 @@
     "docs/summaries.html": "a3e8ef8c787fbdf4628fd78cec8c34a218a25ccb63615a18003f22ef592dacfb",
     "pages/security.html": "1a265b12fc4946e4250588fa63d2c080a0a9f362f127f7344af77584f5d53c3a",
     "docs/security.html": "9226dbfee1f812de0a57cc373213a1a1f8b129e2d72345dba09907a5c7a167b5",
-    "pages/studies.html": "30a13e1e9d5374d5dd13817cb522b70dcb01a2ad52a82c8327d60dc860f23d65",
-    "docs/studies.html": "7b40eef6036ead599478ff40ba33f0d7e3a41ae3607877eb2d1ea7c88198297f",
+    "pages/studies.html": "4f39839b18a7196f9794e549945f39f14426df4e3bec5c53f150740bd0ecead0",
+    "docs/studies.html": "b25da2735881f49947ca9a4ecdbb314086a078077028e0f4da9eade696bc5506",
     "pages/prompt-cache-bills.html": "b7fae161dcdfe08fb12281675dfffd8bff22b9f084598b357fe42ab7704ec499",
     "docs/prompt-cache-bills.html": "d90836749a2853bfd5c6e7a34e5a31343e55f370ce7a098bdc78350630db3b6c",
     "pages/haiku-sonnet-100k-cliff.html": "6e1f6a2cafa02c469ac806bf6d27948c5d513162cef275caf11f526a00e60fd8",
-    "docs/haiku-sonnet-100k-cliff.html": "78ca368c8b86767aeae4938089a8a1c9f2de5027a0ea1472037ef3ce85b15403"
+    "docs/haiku-sonnet-100k-cliff.html": "78ca368c8b86767aeae4938089a8a1c9f2de5027a0ea1472037ef3ce85b15403",
+    "pages/heavy-hitters.html": "f5c706d6af80795f0018ea86d6bab128cbbe8f8d5ae03f24761eb2f3131f2921",
+    "docs/heavy-hitters.html": "7d331849dc05a70a9eecebd82fa057279a23cd0a48ef506dc4d0f325eccf2c09"
   },
   "results": [
     {
@@ -1165,6 +1167,58 @@
       "contactPass": true,
       "commandBlocks": 0,
       "eventsChecked": 3,
+      "qaTrackerStubbed": true,
+      "externalRequestsSent": 0,
+      "pass": true
+    },
+    {
+      "slug": "heavy-hitters",
+      "width": 1366,
+      "colorScheme": "light",
+      "geometry": {
+        "width": 1366,
+        "scroll": 1366,
+        "title": "Who used the tokens? Catching heavy hitters in 5.4 KB",
+        "folded": true
+      },
+      "contrastPairs": [
+        {
+          "foreground": "rgb(14, 81, 68)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 8.953664135410857
+        },
+        {
+          "foreground": "rgb(23, 33, 43)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 15.832958134418996
+        },
+        {
+          "foreground": "rgb(91, 104, 117)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 5.5424761974435
+        },
+        {
+          "foreground": "rgb(14, 81, 68)",
+          "background": "rgb(238, 244, 240)",
+          "ratio": 8.263713628418893
+        },
+        {
+          "foreground": "rgb(23, 33, 43)",
+          "background": "rgb(238, 244, 240)",
+          "ratio": 14.612903715712159
+        }
+      ],
+      "inputFirstUnchanged": null,
+      "inputFirstVerified": true,
+      "newPage": true,
+      "paletteUnchanged": true,
+      "systemDarkRemainsLight": true,
+      "hoverPass": true,
+      "keyboardPass": true,
+      "clipboardPass": true,
+      "contactPass": true,
+      "commandBlocks": 1,
+      "eventsChecked": 4,
       "qaTrackerStubbed": true,
       "externalRequestsSent": 0,
       "pass": true
@@ -2289,6 +2343,58 @@
       "pass": true
     },
     {
+      "slug": "heavy-hitters",
+      "width": 390,
+      "colorScheme": "light",
+      "geometry": {
+        "width": 390,
+        "scroll": 390,
+        "title": "Who used the tokens? Catching heavy hitters in 5.4 KB",
+        "folded": true
+      },
+      "contrastPairs": [
+        {
+          "foreground": "rgb(14, 81, 68)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 8.953664135410857
+        },
+        {
+          "foreground": "rgb(23, 33, 43)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 15.832958134418996
+        },
+        {
+          "foreground": "rgb(91, 104, 117)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 5.5424761974435
+        },
+        {
+          "foreground": "rgb(14, 81, 68)",
+          "background": "rgb(238, 244, 240)",
+          "ratio": 8.263713628418893
+        },
+        {
+          "foreground": "rgb(23, 33, 43)",
+          "background": "rgb(238, 244, 240)",
+          "ratio": 14.612903715712159
+        }
+      ],
+      "inputFirstUnchanged": null,
+      "inputFirstVerified": true,
+      "newPage": true,
+      "paletteUnchanged": true,
+      "systemDarkRemainsLight": true,
+      "hoverPass": true,
+      "keyboardPass": true,
+      "clipboardPass": true,
+      "contactPass": true,
+      "commandBlocks": 1,
+      "eventsChecked": 4,
+      "qaTrackerStubbed": true,
+      "externalRequestsSent": 0,
+      "pass": true
+    },
+    {
       "slug": "index",
       "width": 320,
       "colorScheme": "light",
@@ -3403,6 +3509,58 @@
       "contactPass": true,
       "commandBlocks": 0,
       "eventsChecked": 3,
+      "qaTrackerStubbed": true,
+      "externalRequestsSent": 0,
+      "pass": true
+    },
+    {
+      "slug": "heavy-hitters",
+      "width": 320,
+      "colorScheme": "light",
+      "geometry": {
+        "width": 320,
+        "scroll": 320,
+        "title": "Who used the tokens? Catching heavy hitters in 5.4 KB",
+        "folded": true
+      },
+      "contrastPairs": [
+        {
+          "foreground": "rgb(14, 81, 68)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 8.953664135410857
+        },
+        {
+          "foreground": "rgb(23, 33, 43)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 15.832958134418996
+        },
+        {
+          "foreground": "rgb(91, 104, 117)",
+          "background": "rgb(251, 252, 250)",
+          "ratio": 5.5424761974435
+        },
+        {
+          "foreground": "rgb(14, 81, 68)",
+          "background": "rgb(238, 244, 240)",
+          "ratio": 8.263713628418893
+        },
+        {
+          "foreground": "rgb(23, 33, 43)",
+          "background": "rgb(238, 244, 240)",
+          "ratio": 14.612903715712159
+        }
+      ],
+      "inputFirstUnchanged": null,
+      "inputFirstVerified": true,
+      "newPage": true,
+      "paletteUnchanged": true,
+      "systemDarkRemainsLight": true,
+      "hoverPass": true,
+      "keyboardPass": true,
+      "clipboardPass": true,
+      "contactPass": true,
+      "commandBlocks": 1,
+      "eventsChecked": 4,
       "qaTrackerStubbed": true,
       "externalRequestsSent": 0,
       "pass": true

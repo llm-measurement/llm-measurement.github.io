@@ -121,5 +121,16 @@
     "published": "2026-11-20T00:00:00Z",
     "modified": "2026-11-20T00:00:00Z",
     "navigation": false
+  },
+  {
+    "slug": "heavy-hitters",
+    "title": "Who used the tokens? Catching heavy hitters in 5.4 KB",
+    "document_title": "Who used the tokens? Catching heavy hitters in 5.4 KB",
+    "description": "A 5.4 KB frequent-items sketch isolates the heaviest hour in 233 Claude Code sessions, with guaranteed token-count bounds and reproducible examples.",
+    "kind": "study",
+    "article": true,
+    "published": "2026-12-09T00:00:00Z",
+    "modified": "2026-12-09T00:00:00Z",
+    "navigation": false
   }
 ]

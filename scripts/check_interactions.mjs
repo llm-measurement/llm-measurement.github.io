@@ -77,8 +77,8 @@ try {
       const page = await context.newPage();
       const original = await context.newPage();
       const newPage = !(await fs.access(path.join(baseline, 'docs', slug + '.html')).then(() => true, () => false));
-      assert(!newPage || ['langfuse-spend', 'agent-spend', 'studies', 'prompt-cache-bills', 'haiku-sonnet-100k-cliff'].includes(slug), 'unexpected missing baseline page');
-      const baselinePage = newPage ? (slug === 'haiku-sonnet-100k-cliff' ? 'prompt-cache-bills.html'
+      assert(!newPage || ['langfuse-spend', 'agent-spend', 'studies', 'prompt-cache-bills', 'haiku-sonnet-100k-cliff', 'heavy-hitters'].includes(slug), 'unexpected missing baseline page');
+      const baselinePage = newPage ? (['haiku-sonnet-100k-cliff', 'heavy-hitters'].includes(slug) ? 'prompt-cache-bills.html'
         : ['studies', 'prompt-cache-bills'].includes(slug) ? 'index.html' : 'litellm-spend.html')
         : slug === 'index' ? '' : slug + '.html';
       await original.goto('https://baseline.invalid/' + baselinePage);
@@ -98,6 +98,10 @@ try {
           assert.equal(await page.locator('main details > summary').textContent(),
             'SQL: cache reads and writes per API key, last seven days');
           assert(await page.locator('main math').count() > 0);
+        } else if (slug === 'heavy-hitters') {
+          assert.equal(await page.locator('main pre code.language-sh').count(), 1);
+          assert.equal(await page.locator('main h2#what-the-numbers-mean').textContent(), 'What the numbers mean');
+          assert.equal(await page.locator('main a[href^="https://colab.research.google.com/"]').count(), 1);
         } else {
           assert.equal(slug, 'haiku-sonnet-100k-cliff');
           assert.equal(await page.locator('main pre.output').count(), 2);
@@ -121,7 +125,7 @@ try {
         assert.equal(await page.locator('main a[href="prompt-cache-bills.html"]').count(), 1);
         assert.equal(await page.locator('main a[href="haiku-sonnet-100k-cliff.html"]').count(), 1);
         assert.deepEqual(await page.locator('main .questions > li > a').evaluateAll(nodes => nodes.map(e => e.getAttribute('href'))),
-          ['prompt-cache-bills.html', 'haiku-sonnet-100k-cliff.html']);
+          ['heavy-hitters.html', 'prompt-cache-bills.html', 'haiku-sonnet-100k-cliff.html']);
       } else if (newPage) {
         assert.equal(after.intro[0][1], title);
         assert.equal(after.intro[1][0], 'P');
@@ -279,7 +283,7 @@ try {
       assert.equal(geometry.width, geometry.scroll, `${slug}/${width}: horizontal overflow`);
       assert(geometry.folded);
       if (slug === 'litellm-spend' && width === 1366) assert(geometry.indexBottom < 768);
-      if (['index', 'litellm-spend', 'langfuse-spend', 'agent-spend', 'studies', 'prompt-cache-bills', 'haiku-sonnet-100k-cliff'].includes(slug)) {
+      if (['index', 'litellm-spend', 'langfuse-spend', 'agent-spend', 'studies', 'prompt-cache-bills', 'haiku-sonnet-100k-cliff', 'heavy-hitters'].includes(slug)) {
         await page.screenshot({ path: path.join(out, `${slug}-${width}.png`) });
         await page.locator('footer').scrollIntoViewIfNeeded();
         await page.screenshot({ path: path.join(out, `${slug}-${width}-contact.png`) });

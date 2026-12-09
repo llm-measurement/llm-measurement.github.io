@@ -26,6 +26,7 @@
 - [Studies](https://llm-measurement.github.io/studies.html): Studies of LLM usage, with methods, measurements and reproducible evidence.
 - [Same Prompt, Same Cache, Opposite Bills](https://llm-measurement.github.io/prompt-cache-bills.html): Prompt caching can raise an LLM bill. The break-even math, why parallel sub-agents miss the cache, and how to check reads versus writes in your logs.
 - [Haiku 5.5 is 20× cheaper than Sonnet on paper, 3.4× on a Claude Code trace](https://llm-measurement.github.io/haiku-sonnet-100k-cliff.html): A 233-session Claude Code trace priced at Haiku 5.5 and Sonnet 5.5 rates: the 100,000-token tier and cache-read discounts turn 20× into 3.4×.
+- [Who used the tokens? Catching heavy hitters in 5.4 KB](https://llm-measurement.github.io/heavy-hitters.html): A 5.4 KB frequent-items sketch isolates the heaviest hour in 233 Claude Code sessions, with guaranteed token-count bounds and reproducible examples.
 
 ## Released tools used in these examples
 

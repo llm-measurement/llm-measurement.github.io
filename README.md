@@ -31,6 +31,7 @@ retains the versions and source revisions used for those measurements.
 
 | Study | Page |
 | --- | --- |
+| Who used the tokens? Catching heavy hitters in 5.4 KB | [Heavy hitters](docs/heavy-hitters.html) |
 | Same Prompt, Same Cache, Opposite Bills | [Prompt caching](docs/prompt-cache-bills.html) |
 | Haiku 5.5 is 20× cheaper than Sonnet on paper, 3.4× on a Claude Code trace | [Haiku and Sonnet](docs/haiku-sonnet-100k-cliff.html) |
 
