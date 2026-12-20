@@ -68,7 +68,7 @@ The [outsider check](scripts/outsider.py) extracts the exact command blocks from
 each guide, runs them in separate new temporary directories with fresh caches,
 and checks the displayed output against the captured output. It downloads public
 release artifacts and verifies the fleetdiff checksums and attestations.
-It needs curl, gh, shasum, tar, Python 3.11+, and Go 1.26.9 or later for the
+It needs curl, gh, shasum, tar, Python 3.11+, and Go 1.26.12 or later for the
 synthetic history generator. Run it outside a cloud-synced folder:
 
 ```sh
