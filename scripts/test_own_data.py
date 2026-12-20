@@ -242,6 +242,7 @@ class OwnDataTests(unittest.TestCase):
         with patch.dict(os.environ, ambient, clear=True), patch.object(Path, "mkdir", side_effect=AssertionError("filesystem access")), \
                 patch.object(own_data.subprocess, "run", side_effect=AssertionError("subprocess access")):
             env = own_data.environment(Path("/test/fresh"))
+            self.assertEqual(env["GOTOOLCHAIN"], "go1.26.12")
         self.assertEqual(env["HOME"], "/test/fresh")
         self.assertEqual(env["XDG_CACHE_HOME"], "/test/fresh/cache")
         self.assertEqual(env["GH_CONFIG_DIR"], "/test/fresh/gh")

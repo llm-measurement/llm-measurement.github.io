@@ -39,7 +39,7 @@ jobs:
           python-version: '3.13'
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.26.10'
+          go-version: '1.26.12'
       - name: Validate pinned site artifact metadata
         id: pin
         run: python3 scripts/release_cache.py --consumer-pin
@@ -71,7 +71,7 @@ jobs:
           python-version: '3.13'
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.26.10'
+          go-version: '1.26.12'
       # https://raw.githubusercontent.com/llm-measurement/fleetdiff/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7/examples/litellm-spend/images.json
       - run: docker pull postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826
       # Published collector v0.8.0 and the Contrib 0.161.0 capture-recipe pin.

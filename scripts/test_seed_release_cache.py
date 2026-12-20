@@ -168,7 +168,7 @@ class SeedTests(unittest.TestCase):
         self.assertNotIn('restore-keys:', docs)
         self.assertNotIn('actions/cache/save@', docs)
         self.assertNotIn('needs: release-cache', docs)
-        self.assertEqual(docs.count("go-version: '1.26.10'"), 2)
+        self.assertEqual(docs.count("go-version: '1.26.12'"), 2)
         self.assertIn('if: success()', docs)
         self.assertIn('retention-days: 7', docs)
         self.assertIn('include-hidden-files: false', docs)
