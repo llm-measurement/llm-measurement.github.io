@@ -23,14 +23,14 @@ class ReleasePairTests(unittest.TestCase):
                 self.assertNotIn("chart 0.3.4", source)
                 self.assertNotIn("chart-v0.3.5", source)
         home = (ROOT / "pages/index.html").read_text()
-        self.assertIn("Helm chart 0.8.0 and collector v0.8.0", home)
+        self.assertIn("Helm chart 0.10.0 and collector v0.10.1", home)
 
     def test_collector_review_uses_separate_release_metadata_and_identities(self):
         blocks = Blocks()
         blocks.feed((ROOT / "pages/security.html").read_text())
         command = next(block["text"] for block in blocks.review if block["id"] == "collector")
-        self.assertIn("\nrelease=v0.8.0\n", command)
-        self.assertIn("\nchart_release=chart-v0.8.0\n", command)
+        self.assertIn("\nrelease=v0.10.1\n", command)
+        self.assertIn("\nchart_release=chart-v0.10.0\n", command)
         self.assertIn(".github/workflows/release.yml@refs/tags/$release", command)
         self.assertIn(".github/workflows/chart-release.yml@refs/tags/$chart_release", command)
         self.assertIn('image="$(cat image-digest.txt)"', command)
@@ -82,7 +82,7 @@ class ReleasePairTests(unittest.TestCase):
                       (ROOT / "pages/security.html").read_text())
 
     def test_install_guides_pin_the_matching_release_documentation(self):
-        revision = "984f7424439e2648d17f62e2cc6d4435071e9ed1"
+        revision = "b4d44403ef60b290b0631173c455b9f2d32ff468"
         for name in ("anomalies", "token-spike", "index", "security"):
             source = (ROOT / "pages" / (name + ".html")).read_text()
             self.assertIn("otelcol-genai-sketches/blob/" + revision + "/docs/", source)

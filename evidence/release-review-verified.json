@@ -16,9 +16,9 @@
       "pass": true,
       "exit": 0,
       "authentication": "credentialed GitHub API",
-      "command_sha256": "a796ff881fecb6b287f05a72e4d12d0ed72422793cc2aaee2110543710bb688e",
-      "stdout_sha256": "6a83d7dd56fd2d822d43528a5969b25983360a1235484ad2dab64e5538316ddf",
-      "verified_at_utc": "2026-11-25T07:15:31.583Z",
+      "command_sha256": "69685e93d0a9f308ec576a1f36029cfcc0300ecb611553127c057234bdc15278",
+      "stdout_sha256": "c7bb402c45a3127a0efe586db1e5843ae0b9cbcecb938386ff7f0775fd1fe5ef",
+      "verified_at_utc": "2026-12-23T17:50:58.000Z",
       "verification_time_basis": "Recorded completion of the exact collector verification command."
     }
   ]

@@ -14,8 +14,8 @@ REPO = "llm-measurement/otelcol-genai-sketches"
 API = "https://api.github.com/repos/" + REPO
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 # Pinned documentation-only commit, not an image or connector-module release.
-DOCS_REVISION = "984f7424439e2648d17f62e2cc6d4435071e9ed1"
-DOCS_RUNTIME = "v0.8.0"
+DOCS_REVISION = "b4d44403ef60b290b0631173c455b9f2d32ff468"
+DOCS_RUNTIME = "v0.10.1"
 DOCS_PATHS = {"docs/DEPLOYMENT.md", "docs/SUMMARY_EXPORT_HELM.md"}
 DOCS_PIN = re.compile(r"https://github\.com/" + re.escape(REPO)
                      + r"/blob/([0-9a-f]{40})/([^#\s\"'<>`)]*)")
