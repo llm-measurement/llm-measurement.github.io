@@ -41,12 +41,12 @@ Their version strings and measurement records are retained as history.
 
 ## Current Collector Guidance
 
-Current guidance selects collector v0.8.0 and stable chart 0.8.0 with separate
+Current guidance selects collector v0.10.1 and stable chart 0.10.0 with separate
 runtime and chart release workflow identities. Deployment and Summary Export
-links pin documentation-only revision `984f7424439e2648d17f62e2cc6d4435071e9ed1`.
+links pin documentation-only revision `b4d44403ef60b290b0631173c455b9f2d32ff468`.
 Runtime and chart versions advance independently.
 
-The [previous collector verification records](https://github.com/llm-measurement/llm-measurement.github.io/tree/94862c3ce4b2fae06b45d0ee8871faa0073b2a6e/evidence)
+The [previous collector verification records](https://github.com/llm-measurement/llm-measurement.github.io/tree/92e0886be66110c7a90cb645a994fcad412811c1/evidence)
 retain their actual versions and results. The dated sections below are history,
 not verification of the current commands.
 
