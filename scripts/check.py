@@ -401,7 +401,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--own-data", action="store_true", help="execute published own-data commands with synthetic inputs and real PostgreSQL")
     parser.add_argument("--release-review", action="store_true", help="execute manual verification commands (requires trusted gh and cosign)")
-    parser.add_argument("--release-pins", action="store_true", help="check fleetdiff tag pins and current collector release/advisory pins anonymously")
+    parser.add_argument("--release-pins", action="store_true", help="check fleetdiff tag pins and current collector release/advisory pins against live public data")
     parser.add_argument("--output", type=Path, default=ROOT / "evidence/local/own-data")
     parser.add_argument("--page", help="limit runtime verification to one page")
     args = parser.parse_args()

@@ -5,10 +5,13 @@ import argparse
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import urllib.request
 from urllib.parse import parse_qsl, urlsplit
+
+from download_log import NoRedirect
 
 REPO = "llm-measurement/otelcol-genai-sketches"
 API = "https://api.github.com/repos/" + REPO
@@ -94,10 +97,15 @@ def affected(value, expression):
     return any(alternatives)
 
 
-def fetch_list(endpoint):
+def fetch_list(endpoint, token=None):
+    """Read a public list, anonymously unless the caller passes a token.
+
+    A token only raises the rate limit. Redirects are refused so it cannot
+    reach another address.
+    """
     if endpoint not in {"/releases", "/security-advisories"}:
         raise ValueError("unexpected collector API endpoint")
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
     result = []
     url = API + endpoint + "?per_page=100"
     seen = set()
@@ -105,8 +113,11 @@ def fetch_list(endpoint):
         if url in seen:
             raise ValueError("collector API pagination repeated a URL")
         seen.add(url)
-        request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "llm-measurement-site-pin-check"})
+        headers = {"Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "llm-measurement-site-pin-check"}
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        request = urllib.request.Request(url, headers=headers)
         with opener.open(request, timeout=60) as response:
             raw = response.read(8 * 1024 * 1024 + 1)
             links = response.headers.get("Link", "")
@@ -197,8 +208,8 @@ def validate_policy(record):
                 affected(record["latest_stable"], item["affected"])
 
 
-def live_policy():
-    return policy(fetch_list("/releases"), fetch_list("/security-advisories"))
+def live_policy(token=None):
+    return policy(fetch_list("/releases", token), fetch_list("/security-advisories", token))
 
 
 def source_pins(source):
@@ -267,7 +278,9 @@ def current_evidence(source):
 
 
 def check(root, live=False):
-    record = live_policy() if live else json.loads((root / "evidence/collector-release-policy.json").read_text())
+    # Shared CI runners exhaust the anonymous rate limit, so CI passes its own read-only token.
+    token = os.environ.get("SITE_METADATA_TOKEN") if live else None
+    record = live_policy(token) if live else json.loads((root / "evidence/collector-release-policy.json").read_text())
     validate_policy(record)
     paths = [root / "README.md", root / "docs/llms.txt"]
     paths += sorted((root / "pages").glob("*.html")) + sorted((root / "docs").glob("*.html"))
@@ -276,7 +289,9 @@ def check(root, live=False):
     count += check_source("evidence/README.md", current_evidence(evidence.read_text()), record)
     if not count:
         raise ValueError("no collector version pins found")
-    mode = "live anonymous release/advisory lookup" if live else "recorded release/advisory snapshot (offline)"
+    mode = "recorded release/advisory snapshot (offline)"
+    if live:
+        mode = f"live {'authenticated' if token else 'anonymous'} release/advisory lookup"
     print(f"PASS: {count} collector pins match runtime {record['latest_stable']} / chart {record.get('latest_chart', record['latest_stable'])}; no published affected range matches; {mode}")
 
 

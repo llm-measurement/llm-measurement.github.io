@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import urllib.error
+import urllib.request
 
 import collector_pins as pins
 
@@ -242,6 +243,31 @@ class CollectorPinTests(unittest.TestCase):
                 self.assertNotIn("Authorization", request.headers)
                 self.assertNotIn("Cookie", request.headers)
             self.assertEqual(build.call_args.args[0].proxies, {})
+
+    def test_token_is_sent_only_when_given_and_redirects_are_refused(self):
+        for token in (None, "", "test-only-token"):
+            with self.subTest(token=token), patch("collector_pins.urllib.request.build_opener") as build:
+                build.return_value.open.return_value = response([])
+                self.assertEqual(pins.fetch_list("/releases", token), [])
+                request = build.return_value.open.call_args.args[0]
+                self.assertEqual(request.get_header("Authorization"), "Bearer " + token if token else None)
+                self.assertIn(pins.NoRedirect, build.call_args.args)
+        request = urllib.request.Request(pins.API + "/releases", headers={"Authorization": "Bearer test-only-token"})
+        with self.assertRaisesRegex(ValueError, "redirects are refused"):
+            pins.NoRedirect().redirect_request(request, None, 302, "Found", {}, "https://example.test/")
+
+    def test_only_the_live_check_reads_the_ci_token_and_says_so(self):
+        root = Path(__file__).resolve().parents[1]
+        record = json.loads((root / "evidence/collector-release-policy.json").read_text())
+        for value, live, mode in (("test-only-token", True, "live authenticated"), ("", True, "live anonymous"),
+                                  ("test-only-token", False, "offline")):
+            with self.subTest(value=value, live=live), patch.dict("os.environ", SITE_METADATA_TOKEN=value), \
+                    patch("collector_pins.live_policy", return_value=record) as policy, \
+                    patch("sys.stdout", new_callable=io.StringIO) as output:
+                pins.check(root, live=live)
+                self.assertIn(mode, output.getvalue())
+                self.assertNotIn("test-only-token", output.getvalue())
+                self.assertEqual([call.args for call in policy.call_args_list], [(value,)] if live else [])
 
     def test_live_api_failure_never_falls_back_to_snapshot(self):
         for error in (urllib.error.URLError("offline"), ValueError("malformed JSON")):
