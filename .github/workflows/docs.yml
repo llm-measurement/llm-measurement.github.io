@@ -22,6 +22,8 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: python3 scripts/check.py
       - run: python3 scripts/check.py --release-pins
+        env:
+          SITE_METADATA_TOKEN: ${{ github.token }}
       - run: python3 scripts/check_summaries.py
       - run: python3 -m unittest discover -s assets/summary-evidence/scripts -p 'test_*.py'
       - run: git diff --exit-code -- docs
@@ -42,6 +44,8 @@ jobs:
           go-version: '1.26.12'
       - name: Validate pinned site artifact metadata
         id: pin
+        env:
+          SITE_METADATA_TOKEN: ${{ github.token }}
         run: python3 scripts/release_cache.py --consumer-pin
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: restored
@@ -79,6 +83,8 @@ jobs:
       - run: docker pull otel/opentelemetry-collector-contrib@sha256:fd328de2552466ad78385e1b1289c3f2402b1c45f265b252aab1955b42845ac1
       - name: Validate pinned site artifact metadata
         id: pin
+        env:
+          SITE_METADATA_TOKEN: ${{ github.token }}
         run: python3 scripts/release_cache.py --consumer-pin
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: restored

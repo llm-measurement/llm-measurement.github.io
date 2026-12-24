@@ -3,6 +3,7 @@
 """Offline exact-pin, fail-closed consumer and truthful download-log checks."""
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -30,9 +31,11 @@ class ConsumerTests(unittest.TestCase):
         self.assertEqual(pin['seed_run_id'], 51473174884)
         self.assertEqual(pin['seed_source_sha'], '751775222af113d5d490f1e9b95c5e70795f9c00')
         self.assertEqual(pin['member_manifest_sha256'], '0c17f23c4da154e691c84f724b72e992903a9142d530f5d497188b1f3683955c')
-        with patch.object(download_log, 'fetch_json', return_value=self.metadata(pin)) as fetch:
+        with patch.dict('os.environ'), patch.object(download_log, 'fetch_json', return_value=self.metadata(pin)) as fetch:
+            os.environ.pop('SITE_METADATA_TOKEN', None)
             self.assertEqual(cache.consumer_pin(check_metadata=True, now=self.now()), pin)
-            fetch.assert_called_once_with('https://api.github.com/repos/llm-measurement/llm-measurement.github.io/actions/artifacts/17722630995')
+            fetch.assert_called_once_with(
+                'https://api.github.com/repos/llm-measurement/llm-measurement.github.io/actions/artifacts/17722630995', token=None)
 
     def test_bad_unknown_or_expired_pin_never_requests_or_falls_back(self):
         for change in ('repository', 'source', 'release', 'hash', 'key', 'id', 'expired'):

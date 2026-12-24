@@ -51,7 +51,9 @@ def consumer_pin(check_metadata=False, now=None):
         raise ValueError("pinned site artifact expired; no download fallback")
     if check_metadata:
         from download_log import fetch_json
-        metadata = fetch_json("https://api.github.com/repos/" + pin["repository"] + "/actions/artifacts/" + str(artifact["id"]))
+        # Shared CI runners exhaust the anonymous rate limit, so CI passes its own read-only token.
+        metadata = fetch_json("https://api.github.com/repos/" + pin["repository"] + "/actions/artifacts/" + str(artifact["id"]),
+                              token=os.environ.get("SITE_METADATA_TOKEN"))
         expected = dict(artifact, run_id=pin["seed_run_id"])
         check_artifact(metadata, expected, pin["seed_source_sha"])
         run = metadata["workflow_run"]

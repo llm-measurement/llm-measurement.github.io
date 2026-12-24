@@ -53,7 +53,8 @@ python3 scripts/check.py --release-pins
 The release-pin check resolves the cited fleetdiff tag anonymously and rejects
 any active installer or source commit pin that differs. Collector pins must
 match the latest stable runtime and chart releases and avoid published advisory ranges.
-CI reads both anonymously on every PR and fails if the lookup is unavailable.
+CI reads both live on every PR, using its own read-only token to avoid the shared
+runners' rate limit, and fails if the lookup is unavailable. Local runs are anonymous.
 The other static checks remain offline, using the recorded public policy snapshot.
 Refresh that snapshot when updating collector pins:
 
