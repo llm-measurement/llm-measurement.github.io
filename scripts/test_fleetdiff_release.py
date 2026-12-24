@@ -36,7 +36,7 @@ class FleetdiffReleaseTests(unittest.TestCase):
         self.assertIn("llm-sketchkit==0.4.0", source)
         self.assertIn("sketchkit/...@v0.4.0", source)
 
-    def test_whatif_approved_limits_and_unchanged_example_arithmetic(self):
+    def test_whatif_approved_limits_and_example_arithmetic(self):
         source = (ROOT / "pages/what-if.html").read_text()
         self.assertIn('<li>The factors are geometric-mean paired ratios measured on public benchmark tasks; '
                       'your prompts, workload and model behavior may differ.</li>', source)
@@ -54,9 +54,9 @@ class FleetdiffReleaseTests(unittest.TestCase):
         self.assertIn('<li>No quality equivalence is claimed.</li>', limits)
         blocks = Blocks()
         blocks.feed(source)
-        self.assertIn("$0.154400 -> $0.109398 to $0.147974", blocks.expected[0]["text"])
-        self.assertIn("Level 1, same work and output verbosity: $0.148703", blocks.expected[0]["text"])
-        self.assertIn("Level 2, coding: $0.140323 (propagated mean-interval endpoints $0.133659 to $0.147974)", blocks.expected[0]["text"])
+        self.assertIn("$1.54 -> $1.49 at the same work and output length, on 2026-11-19 prices.", blocks.expected[0]["text"])
+        self.assertIn("Level 1, same work and output verbosity: $1.49", blocks.expected[0]["text"])
+        self.assertIn("coding: $1.40 (propagated mean-interval endpoints $1.34 to $1.48)", blocks.expected[0]["text"])
         self.assertEqual(source.count("<summary>What the numbers mean</summary>"), 1)
 
     def test_new_guides_are_registered_and_runnable(self):

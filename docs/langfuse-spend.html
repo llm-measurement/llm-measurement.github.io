@@ -25,8 +25,8 @@
 <aside id="run" class="own-data" aria-labelledby="own-data-title">
 <h2 id="own-data-title">Your Langfuse export</h2>
 <p>Linux or macOS; needs curl, gh, shasum and tar. The installer checks the release before unpacking it.</p>
-<pre data-own="langfuse-install" data-exit="0"><code>curl -fsSLo install-fleetdiff.sh https://raw.githubusercontent.com/llm-measurement/fleetdiff/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7/scripts/install.sh
-sh install-fleetdiff.sh v0.14.1 ./fleetdiff-install
+<pre data-own="langfuse-install" data-exit="0"><code>curl -fsSLo install-fleetdiff.sh https://raw.githubusercontent.com/llm-measurement/fleetdiff/c28e2256b5429250c27509600b6b27a625afd2ff/scripts/install.sh
+sh install-fleetdiff.sh v0.16.0 ./fleetdiff-install
 ./fleetdiff-install/fleetdiff --version</code></pre>
 <p>Copy your project directory, including <code>observations_v2/</code>, <code>manifests/</code> and every listed file.</p>
 <pre data-own="langfuse-own" data-exit="0"><code>./fleetdiff-install/fleetdiff investigate \
@@ -55,14 +55,14 @@ sh install-fleetdiff.sh v0.14.1 ./fleetdiff-install
 </details>
 <section id="sample"><h2>Try the sample</h2>
 <p>No Langfuse project is needed. This downloads the released source archive for its synthetic export.</p>
-<pre data-run="langfuse-spend" data-exit="0"><code>curl -fsSLo install-fleetdiff.sh https://raw.githubusercontent.com/llm-measurement/fleetdiff/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7/scripts/install.sh
-sh install-fleetdiff.sh v0.14.1 ./fleetdiff-install
-curl -fsSLo langfuse-sample.tar.gz 'https://codeload.github.com/llm-measurement/fleetdiff/tar.gz/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7'
-printf '%s  %s\n' 'c1eefb7da3faecd102ec2f5800248ffbcea7424107e379df915c1a0d6179009f' langfuse-sample.tar.gz \
+<pre data-run="langfuse-spend" data-exit="0"><code>curl -fsSLo install-fleetdiff.sh https://raw.githubusercontent.com/llm-measurement/fleetdiff/c28e2256b5429250c27509600b6b27a625afd2ff/scripts/install.sh
+sh install-fleetdiff.sh v0.16.0 ./fleetdiff-install
+curl -fsSLo langfuse-sample.tar.gz 'https://codeload.github.com/llm-measurement/fleetdiff/tar.gz/c28e2256b5429250c27509600b6b27a625afd2ff'
+printf '%s  %s\n' 'c01ecebf17893600b2e14f9c3877185eb080de5ff918cc8be0c58cac878c1ae1' langfuse-sample.tar.gz \
   | shasum -a 256 -c -
 tar -xzf langfuse-sample.tar.gz
 ./fleetdiff-install/fleetdiff investigate \
-  --langfuse-export 'fleetdiff-45f8d7aef43a88e1c24033a9f80c4a667f8dbad7/examples/langfuse-spend/export' \
+  --langfuse-export 'fleetdiff-c28e2256b5429250c27509600b6b27a625afd2ff/examples/langfuse-spend/export' \
   --before-period 2026-10-07T00:00:00Z/2026-10-07T01:00:00Z \
   --after-period 2026-10-08T00:00:00Z/2026-10-08T01:00:00Z \
   --group-by provided_model_name</code></pre>
@@ -76,7 +76,7 @@ Logged model requests: 4 -&gt; 6.</code></pre>
   Observation levels: DEFAULT 4 -&gt; 6.
   Call status unknown (Langfuse doesn't record it): 4 -&gt; 6.
   Zero-filled: cannot determine from this export. Provider origin: not established by Langfuse observations.
-  Recorded cost (Langfuse, analyzed GENERATION observations): 0.008 -&gt; 0.016.
+  Recorded cost (Langfuse, analyzed GENERATION observations): &lt;$0.01 -&gt; $0.02.
   No other usage problems found.</code></pre>
 <details class="measurement-details"><summary>What the numbers mean</summary>
 <p class="measurement-context">Costs and GENERATION counts are Langfuse records, not an invoice or independently verified provider requests. Manifests verify the local copy, not upstream ingestion completeness.<br>

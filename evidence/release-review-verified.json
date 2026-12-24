@@ -8,8 +8,8 @@
       "pass": true,
       "exit": 0,
       "authentication": "anonymous",
-      "command_sha256": "22faa263d90920132408c4d4bf03dfcf7eb077d154b89bdf9736af76849eb576",
-      "stdout_sha256": "b9f337ea70bdc31f4f30ca24620143cd3563ea4e19f55e98a34fe69ad97a3b15"
+      "command_sha256": "8c69aedcf74aad273b1108369040dd2e43e97f327fe8306bce40952c843d25bc",
+      "stdout_sha256": "ba5ca05c8e857becc7929204360ef885acba6b2ef42850cdfcdd8bcbd3b86da1"
     },
     {
       "block": "collector",

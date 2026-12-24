@@ -1,8 +1,8 @@
 {
-  "version": "v0.14.1",
-  "commit": "45f8d7aef43a88e1c24033a9f80c4a667f8dbad7",
-  "sample_url": "https://codeload.github.com/llm-measurement/fleetdiff/tar.gz/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7",
-  "sample_sha256": "c1eefb7da3faecd102ec2f5800248ffbcea7424107e379df915c1a0d6179009f",
-  "sample_project_dir": "fleetdiff-45f8d7aef43a88e1c24033a9f80c4a667f8dbad7/examples/langfuse-spend/export",
+  "version": "v0.16.0",
+  "commit": "c28e2256b5429250c27509600b6b27a625afd2ff",
+  "sample_url": "https://codeload.github.com/llm-measurement/fleetdiff/tar.gz/c28e2256b5429250c27509600b6b27a625afd2ff",
+  "sample_sha256": "c01ecebf17893600b2e14f9c3877185eb080de5ff918cc8be0c58cac878c1ae1",
+  "sample_project_dir": "fleetdiff-c28e2256b5429250c27509600b6b27a625afd2ff/examples/langfuse-spend/export",
   "sample_kind": "pinned released source archive, not a standalone release asset"
 }
