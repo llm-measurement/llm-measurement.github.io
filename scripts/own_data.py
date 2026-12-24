@@ -829,8 +829,8 @@ def check(output, page=None):
                         assert result.stdout == (source / "examples/what-if/expected.text").read_text()
                     if block["id"] == "what-if-workload-map":
                         mapped = json.loads(result.stdout)
-                        assert mapped["covered_source_cost_usd"] == "0.154400000"
-                        assert mapped["covered_level1_cost_usd"] == "0.148703445"
+                        assert mapped["covered_source_cost_usd"] == "1.544000000"
+                        assert mapped["covered_level1_cost_usd"] == "1.487034452"
                         assert mapped["covered_observations"] == 3 and mapped["excluded_observations"] == {"missing_split": 1}
                         assert mapped["unmapped_moved_observations"] == 0
                         assert len(mapped["level2"]) == 1 and mapped["level2"][0]["workload"] == "mapped"

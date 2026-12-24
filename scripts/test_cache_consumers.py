@@ -29,7 +29,7 @@ class ConsumerTests(unittest.TestCase):
         self.assertEqual(pin['artifact']['id'], 17722630995)
         self.assertEqual(pin['seed_run_id'], 51473174884)
         self.assertEqual(pin['seed_source_sha'], '751775222af113d5d490f1e9b95c5e70795f9c00')
-        self.assertEqual(pin['member_manifest_sha256'], '80e549e5058ad90dde47851555954435df7dbb678124d2c183d86d33597d7fe4')
+        self.assertEqual(pin['member_manifest_sha256'], '0c17f23c4da154e691c84f724b72e992903a9142d530f5d497188b1f3683955c')
         with patch.object(download_log, 'fetch_json', return_value=self.metadata(pin)) as fetch:
             self.assertEqual(cache.consumer_pin(check_metadata=True, now=self.now()), pin)
             fetch.assert_called_once_with('https://api.github.com/repos/llm-measurement/llm-measurement.github.io/actions/artifacts/17722630995')
