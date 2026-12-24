@@ -16,11 +16,19 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ValueError('metadata redirects are refused; no asset content fallback')
 
 
-def fetch_json(url):
+def fetch_json(url, token=None):
+    """Read public metadata, anonymously unless the caller passes a token.
+
+    A token only raises the rate limit. It goes to this fixed API and nowhere
+    else, because redirects are refused.
+    """
     if not url.startswith('https://api.github.com/repos/'):
         raise ValueError('only the fixed public metadata API is allowed')
-    request = urllib.request.Request(url, headers={'Accept': 'application/vnd.github+json',
-        'User-Agent': 'llm-measurement-download-counts', 'X-GitHub-Api-Version': '2026-03-10'})
+    headers = {'Accept': 'application/vnd.github+json',
+        'User-Agent': 'llm-measurement-download-counts', 'X-GitHub-Api-Version': '2026-03-10'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    request = urllib.request.Request(url, headers=headers)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     with opener.open(request, timeout=60) as response:
         data = response.read(8 * 1024 * 1024 + 1)

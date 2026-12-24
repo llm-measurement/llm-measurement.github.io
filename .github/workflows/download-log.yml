@@ -30,6 +30,8 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_download_log.py'
       - name: Validate pinned site artifact metadata
         id: pin
+        env:
+          SITE_METADATA_TOKEN: ${{ github.token }}
         run: python3 scripts/release_cache.py --consumer-pin
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: restored
