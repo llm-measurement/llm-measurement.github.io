@@ -5,8 +5,9 @@
 The guide commands and verification recipe use the signed v0.16.0 release.
 Installer URLs pin `c28e2256b5429250c27509600b6b27a625afd2ff`.
 Sample commands, the Langfuse checks and the manual verification ran on macOS
-arm64. The own-data blocks, which need Docker, ran on Linux amd64 in this
-change's CI; the evidence file names its machine.
+arm64. All 43 own-data blocks and the three configuration checks ran on Linux
+amd64 in this change's
+[own-data CI run](https://github.com/llm-measurement/llm-measurement.github.io/actions/runs/51475212645).
 Four guides show new output. Dollar amounts now carry a dollar sign and two
 decimals, and what-if prices each request at the tier its prompt length falls in,
 using prices dated November 19, 2026. The other guides' output is unchanged.
@@ -58,10 +59,6 @@ Current guidance selects collector v0.10.1 and stable chart 0.10.0 with separate
 runtime and chart release workflow identities. Deployment and Summary Export
 links pin documentation-only revision `b4d44403ef60b290b0631173c455b9f2d32ff468`.
 Runtime and chart versions advance independently.
-
-The `cardinality` configuration record was made on Linux amd64 by this change's
-[own-data CI run](https://github.com/llm-measurement/llm-measurement.github.io/actions/runs/51459367785),
-with the pinned v0.10.1 image. The other own-data records are unchanged.
 
 The [previous collector verification records](https://github.com/llm-measurement/llm-measurement.github.io/tree/92e0886be66110c7a90cb645a994fcad412811c1/evidence)
 retain their actual versions and results. The dated sections below are history,

@@ -1,10 +1,28 @@
 {
-  "system": "Darwin",
-  "machine": "arm64",
-  "python": "3.14.2",
-  "fixture_source": "45f8d7aef43a88e1c24033a9f80c4a667f8dbad7",
-  "site_cache_pin": null,
-  "method": "Published commands with pinned cache-only curl transport; fresh HOME/directories; original release archive, installer and provenance, not fresh anonymous downloads. The evidence checker adds recorded UTC flags where published commands use relative time. Synthetic data is seeded into real read-only Postgres using cached digest-pinned network-none Docker. Native commands use the unchanged installed host binary through a loopback byte transport, not a database mock. The paired psql helper executes unmodified inside the container to retain its inherited descriptors. Local evidence uses verified release bytes; hosted cache provenance is checked separately.",
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "fixture_source": "c28e2256b5429250c27509600b6b27a625afd2ff",
+  "site_cache_pin": {
+    "artifact": {
+      "digest": "sha256:82820f15b18c25263ea843112a31b7348e1cb40e9c8e34f39cee4b9037fe6f9e",
+      "expires_at": "2027-03-24T00:27:52Z",
+      "id": 17722630995,
+      "name": "site-release-cache-51473174884-1"
+    },
+    "cache_key": "site-release-cache-17722630995-0c17f23c4da154e691c84f724b72e992903a9142d530f5d497188b1f3683955c",
+    "member_manifest_sha256": "0c17f23c4da154e691c84f724b72e992903a9142d530f5d497188b1f3683955c",
+    "release_commit": "c28e2256b5429250c27509600b6b27a625afd2ff",
+    "release_manifest_sha256": "4767fc856e0993acbb3874421f0444aa5a6d025556dd67eddaa3096f971b6103",
+    "release_version": "v0.16.0",
+    "repository": "llm-measurement/llm-measurement.github.io",
+    "repository_id": 1412683546,
+    "seed_run_attempt": 1,
+    "seed_run_id": 51473174884,
+    "seed_source_sha": "751775222af113d5d490f1e9b95c5e70795f9c00",
+    "seed_workflow": ".github/workflows/seed-release-cache.yml"
+  },
+  "method": "Published commands with pinned cache-only curl transport; fresh HOME/directories; original release archive, installer and provenance, not fresh anonymous downloads. The evidence checker adds recorded UTC flags where published commands use relative time. Synthetic data is seeded into real read-only Postgres using cached digest-pinned network-none Docker. Native commands use the unchanged installed host binary through a loopback byte transport, not a database mock. The paired psql helper executes unmodified inside the container to retain its inherited descriptors.",
   "independent_guide_evidence": [
     "langfuse/langfuse-verified.json"
   ],
@@ -15,9 +33,9 @@
       "block": "litellm-install",
       "exit": 0,
       "pass": true,
-      "command_sha256": "4fc59b06122fea84467b5c4cfc3ce570e5026cee7111b44733f0cf35b68c6cc0",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "command_sha256": "f5025ec23e7cb976308372364aef9f3f2ba68c41b6e3bb24d05c8ee62cc1689b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     }
   ],
   "config_records": [
@@ -70,7 +88,7 @@
       "runtime_image": "otel/opentelemetry-collector-contrib@sha256:fd328de2552466ad78385e1b1289c3f2402b1c45f265b252aab1955b42845ac1",
       "image_id": "sha256:fd328de2552466ad78385e1b1289c3f2402b1c45f265b252aab1955b42845ac1",
       "containers_removed": true,
-      "image_architecture": "arm64",
+      "image_architecture": "amd64",
       "network": "none",
       "pull": "never",
       "validation": "released collector validate command; no receiver traffic or capture performed",
@@ -106,9 +124,9 @@
       "config_sha256": "03a476aa8370c256ca3c57ba5c69d0328b0e80025884d05a10fc0f0ef5007645",
       "execution_block": "what-if-workload-map",
       "command_sha256": "69ac38beb06e3f83e63b03b1d5f7e1779cf132cf51b55e72add6ca1b5c7b0f88",
-      "stdout_sha256": "7b86931eb58002da481af3ba8ea3aee87d53e54fc29c5b55ba03a099fffb7bc3",
+      "stdout_sha256": "d5f3aca723715aa1417542c067648851798cb68b0fc276e3a4f538813695f1ab",
       "input_relative_path": "workload-map.json",
-      "fixture_sha256": "2d9890f7ca2de87e5031ab637d2b317cea71e30691a51ce5e3c02b33e962561f",
+      "fixture_sha256": "fc5646e03319aaffa0fa3b7b3bd1cd2ae116b460ba202efc58c4ec12e2c64a5c",
       "validation": "exact published JSON consumed by the released CLI; only synthetic CSV identities adapted"
     }
   ],
@@ -118,10 +136,10 @@
       "block": "home-spend",
       "pass": true,
       "exit": 0,
-      "seconds": 7.87,
-      "command_sha256": "44107f7055e119f8d82435c7294fee0582f83eac0f1af4e70a677c7b3000d93b",
-      "stdout_sha256": "789e6165218ff6a12a4e6c08341910317269715209367070b55bd7be95602a98",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 4.6,
+      "command_sha256": "1f923e5fb2ad109a14a5522b77d280f2ded1f2d33c91bb36eae854e2d5a795f8",
+      "stdout_sha256": "e24f4f0dcd563d28c4aeb669286bb1bdce3d50441bbfb46fc171bc518ddc79ca",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "index",
@@ -130,23 +148,23 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "2190e825811c6d577db6d53f5dbfd40e0be43083f6c459a1955f634881f74779",
-      "stdout_sha256": "c413bb95c1c8e1ab7682c7ffb6276016a8cd241953ef472ada90ce02f0d8b447"
+      "stdout_sha256": "8e52edba8c385f2d87d2a091ab54b6c829bd078a1025e191cf647225aab4604d"
     },
     {
       "page": "index",
       "block": "home-python",
       "pass": true,
       "exit": 0,
-      "seconds": 2.86,
+      "seconds": 4.4,
       "command_sha256": "dcc5c54a5057f2ae2be3240de7cf9108022db503fc8ff771d85887a8712b2e01",
-      "stdout_sha256": "1ecfa391576f8309c30dd84b4dea95388fb81f674d4af5bac0e918441ff24ef3"
+      "stdout_sha256": "2094e141416f24d0c5ef338e316829c52fbd34f5283dd8523f8731e035b480df"
     },
     {
       "page": "index",
       "block": "home-go",
       "pass": true,
       "exit": 0,
-      "seconds": 16.76,
+      "seconds": 3.94,
       "command_sha256": "53256d1728c9cfcab706edc92ec0a2a512f7df4e3a7a365f9d8b28a6ee5e5f9e",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -155,10 +173,10 @@
       "block": "token-spike-install",
       "pass": true,
       "exit": 0,
-      "seconds": 14.12,
-      "command_sha256": "4fc59b06122fea84467b5c4cfc3ce570e5026cee7111b44733f0cf35b68c6cc0",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 3.85,
+      "command_sha256": "f5025ec23e7cb976308372364aef9f3f2ba68c41b6e3bb24d05c8ee62cc1689b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "token-spike",
@@ -183,17 +201,17 @@
       "block": "litellm-install",
       "pass": true,
       "exit": 0,
-      "seconds": 7.76,
-      "command_sha256": "4fc59b06122fea84467b5c4cfc3ce570e5026cee7111b44733f0cf35b68c6cc0",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 4.63,
+      "command_sha256": "f5025ec23e7cb976308372364aef9f3f2ba68c41b6e3bb24d05c8ee62cc1689b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "litellm-spend",
       "block": "litellm-native",
       "pass": true,
       "exit": 0,
-      "seconds": 2.49,
+      "seconds": 5.11,
       "command_sha256": "574d1e9b1d5dc03e2db52f55ca2dd033d69140f1f1b4ef2df54c42c3277408b0",
       "stdout_sha256": "1883847235080897852862b2d2c6b88760b68626aae5ac73af9bff38575a27ee",
       "evidence_flags": [
@@ -270,7 +288,7 @@
       "block": "litellm-spend",
       "pass": true,
       "exit": 0,
-      "seconds": 0.02,
+      "seconds": 0.01,
       "command_sha256": "d1b8a61d2aff170b55604823de3306b9a5a2a7b4509730fa80e0d9f0ea43994c",
       "stdout_sha256": "102c72d6940e30ee9d68dc6c864bb44da53ce41cf204095f2b8a6e9ff3ce86ec"
     },
@@ -279,8 +297,8 @@
       "block": "spend-export",
       "pass": true,
       "exit": 0,
-      "seconds": 2.47,
-      "command_sha256": "a6bc0289629bf97f13ec2303e37d8c728837a5fc9254b1d00f977257424a525a",
+      "seconds": 3.24,
+      "command_sha256": "5f8c2ad63925c9c39cc7aa550d966a2563541363f473026a42fa63ed3418982a",
       "stdout_sha256": "7cf3bd24f6b2be47126b6dd13f8145174ba5c4f8bcb09e6aa1946994d1998dcb"
     },
     {
@@ -298,10 +316,10 @@
       "block": "agent-install",
       "pass": true,
       "exit": 0,
-      "seconds": 6.18,
-      "command_sha256": "cde11d089fc6c59c01ee050e71f300400b09cd34c1c2ed7713507dbcfc413fe8",
-      "stdout_sha256": "7ec2eb8ae28145f659e9cf74018d7344f5d26eda4d0b30831682710ec7438321",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 4.73,
+      "command_sha256": "ddb990a6b0777d9e18bcb1f5a6aa5aeb4a2fe5d547284d19d46eba84bfbe66b5",
+      "stdout_sha256": "036cc7db2a44661782b27dafa711f8faeb6cf5bff4ac8e0876ca22c35e7ca283",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "agent-spend",
@@ -310,26 +328,26 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "81de6a222446973a17bf05d8d51f488b99ffcf79cf356589f32147b8d1aa3084",
-      "stdout_sha256": "ae09a7a16f1e485ea45b2ce7a322784c79e8887dda3710cf4b654fbf95c92d1d"
+      "stdout_sha256": "9e991b5d181fab331ea8fdba2df876c605ed6bcd68c00c4dc59d0c64f6d1be4f"
     },
     {
       "page": "session-budget",
       "block": "session-budget-install",
       "pass": true,
       "exit": 0,
-      "seconds": 9.02,
-      "command_sha256": "4fc59b06122fea84467b5c4cfc3ce570e5026cee7111b44733f0cf35b68c6cc0",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 5.36,
+      "command_sha256": "f5025ec23e7cb976308372364aef9f3f2ba68c41b6e3bb24d05c8ee62cc1689b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "session-budget",
       "block": "session-budget-native",
       "pass": true,
       "exit": 0,
-      "seconds": 2.52,
+      "seconds": 3.6,
       "command_sha256": "9fa4cbd0a50df59505ed372300f1fba9cfb4985a6cdafc12bad7d74a48ddcf4a",
-      "stdout_sha256": "21f6c00079fec3a9f589c479fa815f28d88e84fd3b9b4b870db83161449816f5",
+      "stdout_sha256": "d7c5b141b3f20049c41af2386571f443e8b7ed2b97ae5490d9569a0347b57a62",
       "evidence_flags": [
         "--period",
         "2026-10-24T00:00:00Z/2026-11-07T00:00:00Z"
@@ -396,26 +414,26 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "60343e4cd844a77eef8321b2f338e7a1c3b2a35dcaa73a9a403e4d736f441219",
-      "stdout_sha256": "a411af12a88c2efe08056abca78a84a95f1d495e01fc77d9bf46579010c94f7e"
+      "stdout_sha256": "58a0d19878914f99a3e6246b4b2ccad61ced67037bbd0b5a5b694a845f3c0ea8"
     },
     {
       "page": "cache-check",
       "block": "cache-check-install",
       "pass": true,
       "exit": 0,
-      "seconds": 7.11,
-      "command_sha256": "4fc59b06122fea84467b5c4cfc3ce570e5026cee7111b44733f0cf35b68c6cc0",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 5.32,
+      "command_sha256": "f5025ec23e7cb976308372364aef9f3f2ba68c41b6e3bb24d05c8ee62cc1689b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "cache-check",
       "block": "cache-check-native",
       "pass": true,
       "exit": 0,
-      "seconds": 2.32,
+      "seconds": 2.45,
       "command_sha256": "9f6f973b83f18ee6b4b6b24af0e870f692efa227cf8e86378218fe279713dc44",
-      "stdout_sha256": "212adf6e5bb7e09097cf2632ae0fe723f5adca7a43bb136234a2c6730e4d936c",
+      "stdout_sha256": "b42df2ebf543639441bce4df70b923baae7af23694288fd1b25975e197e7f6ad",
       "evidence_flags": [
         "--before-period",
         "2026-10-24T00:00:00Z/2026-10-31T00:00:00Z",
@@ -484,44 +502,44 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "9c2e84f1caf6045525c98c0a62b35263a99c8d1f6ba40a6caa4fcb272cca465b",
-      "stdout_sha256": "823f49600610130991076f3d795171f0ac296346f1f4a812bbd64d00252b199d"
+      "stdout_sha256": "0500149e00199409912c3160d6158ec0a70dc46e131951005fb1bb97724343a4"
     },
     {
       "page": "cardinality",
       "block": "cardinality",
       "pass": true,
       "exit": 3,
-      "seconds": 9.44,
-      "command_sha256": "d64de8318d95e4a8e6b2355fe84ae040ed8a8629b106cf9339913e7b10813f6b",
-      "stdout_sha256": "6627cdd96c0367549585df5a4532a2c5f7e3f4c51db8cf080972510e49359a84",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 4.99,
+      "command_sha256": "6928e19e619164ab85d433aea8d36ce239d9b4d6dd20c502cfc8baace3bcb578",
+      "stdout_sha256": "101cf75159068a6defccd0ae7bc9670c53a503355ed755a70e60f1ae5276e126",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "traces-usage",
       "block": "traces-usage",
       "pass": true,
       "exit": 0,
-      "seconds": 15.16,
-      "command_sha256": "cfbef94d35d4e92c72419186029c6864c4fec49207b32154aeaeddbd05b210ee",
-      "stdout_sha256": "8c52a72386732aac45b2861fa94717b8be493664f68428d0b2d58e165599e11a",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 4.64,
+      "command_sha256": "04f4cf1aed30f21f676a20995c23639d821c44e7d28272d174e265efb7c2a0ad",
+      "stdout_sha256": "87ab809639ba408b1476e74e4eb36ec1853908b824c2d20891a59f400766324f",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "anomalies",
       "block": "anomalies-install",
       "pass": true,
       "exit": 0,
-      "seconds": 7.98,
-      "command_sha256": "4fc59b06122fea84467b5c4cfc3ce570e5026cee7111b44733f0cf35b68c6cc0",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 4.66,
+      "command_sha256": "f5025ec23e7cb976308372364aef9f3f2ba68c41b6e3bb24d05c8ee62cc1689b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "anomalies",
       "block": "anomalies",
       "pass": true,
       "exit": 3,
-      "seconds": 0.03,
+      "seconds": 0.02,
       "command_sha256": "8310e32c846f582977b24b3ac1c1db1ac629403bf0867fc27330dbfb74e44c5f",
       "stdout_sha256": "25634ad396763ea43f3c23b5d400f84c919bd937af0741eee19846332be786b8",
       "evidence_flags": [
@@ -535,37 +553,37 @@
       "block": "distinct-users",
       "pass": true,
       "exit": 0,
-      "seconds": 2.8,
+      "seconds": 2.77,
       "command_sha256": "81671cb47bbb144557140e20bbd2ab73a2887df85f0fb48092d1f0a19f421c29",
-      "stdout_sha256": "37c94f6ebd3f0268e058029c913ebd995cfe5eb4a1205f645d29f2ab90c2a475"
+      "stdout_sha256": "92530542dfcc4746dbf5df5621f8c74e1571784d11a9ae5a9e4c1557312e6da0"
     },
     {
       "page": "tokenmaxxing",
       "block": "tokenmaxxing",
       "pass": true,
       "exit": 0,
-      "seconds": 2.6,
+      "seconds": 2.76,
       "command_sha256": "5e889bcd47ea4221fe9470bdb92d29a042e1de835e4449545f49885ca94bbc69",
-      "stdout_sha256": "3602de85e92ba5bcb4a2fa5330baa39d07c5f77ac32acefd46092618dd511635"
+      "stdout_sha256": "6ff7b693bd29afd051d396c433850c6961ebff296422ae91d3307895d9d7b7a7"
     },
     {
       "page": "row-coverage",
       "block": "row-coverage-install",
       "pass": true,
       "exit": 0,
-      "seconds": 8.39,
-      "command_sha256": "5a71668a62816323e1542a204b4bf10df5858ed3a4f050096423f11665fc04f4",
-      "stdout_sha256": "7ec2eb8ae28145f659e9cf74018d7344f5d26eda4d0b30831682710ec7438321",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 5.18,
+      "command_sha256": "a99b95d1f1ab6eb47e4c1a68cd6a9f390e456debb584c953b22cf13cfc7e9b28",
+      "stdout_sha256": "036cc7db2a44661782b27dafa711f8faeb6cf5bff4ac8e0876ca22c35e7ca283",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "row-coverage",
       "block": "row-coverage-native",
       "pass": true,
       "exit": 0,
-      "seconds": 2.43,
+      "seconds": 2.68,
       "command_sha256": "ceb09c621c04a2cdabffc293ef780cb6fcbae3085fa548c2eb32f2e20f12e189",
-      "stdout_sha256": "daea7c286acdc91a2394b27cddaf49f1cba1e1644c55e40e44d4cfe02d3a931a",
+      "stdout_sha256": "ce8d7bfed04293643b325e6e5f5836561ec3c175698d0058a7231f835357c9c7",
       "evidence_flags": [
         "--before-period",
         "2026-10-24T00:00:00Z/2026-10-31T00:00:00Z",
@@ -643,7 +661,7 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "a5c0833bfc990f346c91fc13c33280615f879bd7d42329b10240acb96592e012",
-      "stdout_sha256": "c8d539ebab9acb25195435c035fd2cef060ef0d9d7303bc78335ff5f96d1e934",
+      "stdout_sha256": "1a845a4e38138a6a4ad713638ee80c71872df96bdff8d038d277e7ccc50460ae",
       "input_sha256": {
         "spend.csv": "00b946ccc650388abb4f4541875cf3fe8950260e0865b18e74d87648ed0f94f8",
         "daily.csv": "c2cdaa6624fa773a415f3659a7bbeb1b2eaa9e0de6647b0a5b0a3616fbc8f096"
@@ -654,8 +672,8 @@
       "block": "row-coverage-export",
       "pass": true,
       "exit": 0,
-      "seconds": 2.47,
-      "command_sha256": "4d5629c1c1d3f689915a5aab64a27a04d5e8eb1a8a02cdfd2f162e6a4ec004d4",
+      "seconds": 1.96,
+      "command_sha256": "5f71ffcbd006fa2d70df8703c9872513d199be1d982568b7acf11424efb251be",
       "stdout_sha256": "04bd25e4f2506bddfa650bbefb7c1c3c2babf131c000d5d36956c7b17d69dbcb",
       "paired_export": {
         "start_utc": "2026-09-23T00:00:00Z",
@@ -672,9 +690,9 @@
       "block": "row-coverage-export-files",
       "pass": true,
       "exit": 0,
-      "seconds": 0.02,
+      "seconds": 0.01,
       "command_sha256": "4e630e765f4dc0da3c81018b72528a593cf76bfd48ba9be800901567c9470acb",
-      "stdout_sha256": "c8d539ebab9acb25195435c035fd2cef060ef0d9d7303bc78335ff5f96d1e934",
+      "stdout_sha256": "1a845a4e38138a6a4ad713638ee80c71872df96bdff8d038d277e7ccc50460ae",
       "input_sha256": {
         "litellm-coverage-export/spend.csv": "b563cd6be199e990146c75e1b793bf1f00768a9d3ca7ff633b2405f375e35bd3",
         "litellm-coverage-export/daily.csv": "8701d921d982c23ad2a2cde1fb0bc3eb1307761b55100aedffff580a62e5bf98"
@@ -682,7 +700,7 @@
       "standin_report_comparison": {
         "block": "row-coverage",
         "pass": true,
-        "stdout_sha256": "c8d539ebab9acb25195435c035fd2cef060ef0d9d7303bc78335ff5f96d1e934"
+        "stdout_sha256": "1a845a4e38138a6a4ad713638ee80c71872df96bdff8d038d277e7ccc50460ae"
       }
     },
     {
@@ -690,19 +708,19 @@
       "block": "routing-install",
       "pass": true,
       "exit": 0,
-      "seconds": 7.79,
-      "command_sha256": "4fc59b06122fea84467b5c4cfc3ce570e5026cee7111b44733f0cf35b68c6cc0",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 5.17,
+      "command_sha256": "f5025ec23e7cb976308372364aef9f3f2ba68c41b6e3bb24d05c8ee62cc1689b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "routing",
       "block": "routing-native",
       "pass": true,
       "exit": 0,
-      "seconds": 2.54,
+      "seconds": 2.46,
       "command_sha256": "aa7ed681e3d23d371392b5fc673156ad218e183b2318461414d66549fac0f733",
-      "stdout_sha256": "8e688cb5621817a8551459fbc20d9a8787b82015eeb476c5521a3bd4c61409e9",
+      "stdout_sha256": "3f5af86e8ec019ab606c1f184bdaa4b6bee1b35b6f3b52471c716495a5b40dad",
       "evidence_flags": [
         "--before-period",
         "2026-10-24T00:00:00Z/2026-10-31T00:00:00Z",
@@ -769,9 +787,9 @@
       "block": "routing-scope",
       "pass": true,
       "exit": 0,
-      "seconds": 2.69,
+      "seconds": 2.34,
       "command_sha256": "72d0a94f8527c8f8efe50cffc1964061139f2033241c42db6d9c66d1a3cc3220",
-      "stdout_sha256": "7c48d9f7b95a2d7c12bebb47dac1a8d3b060bf10bb5ea5cd8f98b995aa7a0c35",
+      "stdout_sha256": "a711a916a58611fb065805e12e942c9f432c66ea388a8b72f1b5b3b3c523a2cb",
       "database": {
         "postgres": "postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826",
         "network": "none",
@@ -831,7 +849,7 @@
       "block": "routing-agents",
       "pass": true,
       "exit": 0,
-      "seconds": 2.77,
+      "seconds": 2.36,
       "command_sha256": "4610fcbf5e1ed5bc069a991ff8ba607fd01f9e9bc2a1ae0e4c5d2b01f7cfe14d",
       "stdout_sha256": "ad789cb242e97eb626e35432522041b1a582e61e0d7e3ebcfcd544a9d7287cd5",
       "database": {
@@ -895,7 +913,7 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "aec431a133e972b538a586b4d1e5727caf182bacca4543889a708c9fa60d328f",
-      "stdout_sha256": "da5234c00e0f20d26d7266500f72056f3e67e8f103511a84368f6037985f937e",
+      "stdout_sha256": "beb547e85e82ed486a2388e5f7ccb4c94b75a907da7a6bc6126c84313f6cd2d2",
       "input_sha256": {
         "spend.csv": "71725a897aec8088d5b92baab8ead27103e3144079b1323ebe055e2a436f6607"
       }
@@ -905,8 +923,8 @@
       "block": "routing-export",
       "pass": true,
       "exit": 0,
-      "seconds": 2.52,
-      "command_sha256": "3db50919ddbf7a57bcd5afc2209c0e543cf68a2e83069375f8f740a06c7a3f55",
+      "seconds": 2.92,
+      "command_sha256": "09510611facfe2661d283c236b7138e9b2a403e5a9b18d5b13e29e317eaf4150",
       "stdout_sha256": "9c321e601742d0e138165dc7c9e36285a934db0a6e10400813c1d9c4c3d82f27"
     },
     {
@@ -916,14 +934,14 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "6c78ec7a654b792adc1c48ca5e7d4e5e1e3b774b475cf794b27ca003dc64083f",
-      "stdout_sha256": "da5234c00e0f20d26d7266500f72056f3e67e8f103511a84368f6037985f937e",
+      "stdout_sha256": "beb547e85e82ed486a2388e5f7ccb4c94b75a907da7a6bc6126c84313f6cd2d2",
       "input_sha256": {
         "routing-export/spend.csv": "5754b131e556a0587d705ed22217aa2ff341a8cd59a54214bcf03392933862d2"
       },
       "standin_report_comparison": {
         "block": "routing-audit",
         "pass": true,
-        "stdout_sha256": "da5234c00e0f20d26d7266500f72056f3e67e8f103511a84368f6037985f937e"
+        "stdout_sha256": "beb547e85e82ed486a2388e5f7ccb4c94b75a907da7a6bc6126c84313f6cd2d2"
       }
     },
     {
@@ -931,19 +949,19 @@
       "block": "what-if-install",
       "pass": true,
       "exit": 0,
-      "seconds": 6.85,
-      "command_sha256": "dc832d249a1c5667381c5d2b18de4b42eeb64dceb01e056160890ed82378a4eb",
-      "stdout_sha256": "e53903aff74dac5f689173fa73c2ea8913f8bc8745397f6daab6f47de88aebc8",
-      "installed_version": "fleetdiff v0.14.1 (45f8d7aef43a88e1c24033a9f80c4a667f8dbad7) go1.26.11 darwin/arm64"
+      "seconds": 4.79,
+      "command_sha256": "5531e30e870e96868280f95cc18516ca5989e3a3059acd3f18c438a8cbf7fc2b",
+      "stdout_sha256": "16880cd1cfecd982ceea4ef90dcb4fc6fde5a171692a43cdfb7e0709537a99e8",
+      "installed_version": "fleetdiff v0.16.0 (c28e2256b5429250c27509600b6b27a625afd2ff) go1.26.12 linux/amd64"
     },
     {
       "page": "what-if",
       "block": "what-if-native",
       "pass": true,
       "exit": 0,
-      "seconds": 2.31,
+      "seconds": 2.5,
       "command_sha256": "1bb76d1c3d523ce579fe0246e55166338a9e227911bba57699d146c1ad6f282b",
-      "stdout_sha256": "dd1bac25024ce2759b1efac7d38e5098f7769ac2b225ae036edff7dea1de30f3",
+      "stdout_sha256": "198c5482a04e7087edae5825d511c01c51b8a863c4589f9d9d74b2b7eb08eea9",
       "database": {
         "postgres": "postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826",
         "network": "none",
@@ -991,10 +1009,10 @@
         "transport": {
           "connections": 1,
           "client_bytes": 4485,
-          "server_bytes": 3063,
+          "server_bytes": 3080,
           "errors": []
         },
-        "fixture_sha256": "2d9890f7ca2de87e5031ab637d2b317cea71e30691a51ce5e3c02b33e962561f"
+        "fixture_sha256": "fc5646e03319aaffa0fa3b7b3bd1cd2ae116b460ba202efc58c4ec12e2c64a5c"
       },
       "synthetic_recorded_spend_per_row_usd": "1"
     },
@@ -1005,7 +1023,7 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "bf1cb5c05650db9c2e90ecfa586fe60ddeb6c66679b15e47ce111444ecbd1b35",
-      "stdout_sha256": "dd1bac25024ce2759b1efac7d38e5098f7769ac2b225ae036edff7dea1de30f3"
+      "stdout_sha256": "198c5482a04e7087edae5825d511c01c51b8a863c4589f9d9d74b2b7eb08eea9"
     },
     {
       "page": "what-if",
@@ -1014,14 +1032,14 @@
       "exit": 0,
       "seconds": 0.01,
       "command_sha256": "69ac38beb06e3f83e63b03b1d5f7e1779cf132cf51b55e72add6ca1b5c7b0f88",
-      "stdout_sha256": "7b86931eb58002da481af3ba8ea3aee87d53e54fc29c5b55ba03a099fffb7bc3"
+      "stdout_sha256": "d5f3aca723715aa1417542c067648851798cb68b0fc276e3a4f538813695f1ab"
     },
     {
       "page": "security",
       "block": "litellm-native-env",
       "pass": true,
       "exit": 0,
-      "seconds": 2.43,
+      "seconds": 2.61,
       "command_sha256": "fd9ac14b2de89171aa42627f5171cbb00ea80e652ba50698a15ca89e7cb1500f",
       "stdout_sha256": "1883847235080897852862b2d2c6b88760b68626aae5ac73af9bff38575a27ee",
       "evidence_flags": [
@@ -1093,15 +1111,15 @@
     }
   ],
   "fixture_archive": {
-    "version": "v0.14.1",
-    "expected_commit": "45f8d7aef43a88e1c24033a9f80c4a667f8dbad7",
-    "url": "https://codeload.github.com/llm-measurement/fleetdiff/tar.gz/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7",
+    "version": "v0.16.0",
+    "expected_commit": "c28e2256b5429250c27509600b6b27a625afd2ff",
+    "url": "https://codeload.github.com/llm-measurement/fleetdiff/tar.gz/c28e2256b5429250c27509600b6b27a625afd2ff",
     "transport": "pinned cache; reconstructed git archive, not fresh anonymous codeload bytes",
-    "archive_sha256": "d5444c0f8c255dcf53b83b9defcbb498b82aa05728d1bb81312b6c0ffda88bbf",
-    "archive_bytes": 1360126,
-    "archive_root": "fleetdiff-45f8d7aef43a88e1c24033a9f80c4a667f8dbad7",
-    "source_sha256": "e5d90cc346a5052a676876ac72096256253e2fb7a274495892129bf7042c7b3d",
+    "archive_sha256": "b2c2ebbf4c7f7d56cdce43f4c52cfd3f2a1d5c39738a15ab1b5c59adf3e8f22f",
+    "archive_bytes": 1476808,
+    "archive_root": "fleetdiff-c28e2256b5429250c27509600b6b27a625afd2ff",
+    "source_sha256": "698b174b22d09c71e2da74050de1c3d9faf4aea4fd57354da4cbab05a3bbdc77",
     "git_operations": false,
-    "file_count": 524
+    "file_count": 594
   }
 }
