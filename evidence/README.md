@@ -1,6 +1,19 @@
 # Guide Verification
 
-## Fleetdiff v0.14.1, November 13, 2026
+## Fleetdiff v0.16.0, December 23, 2026
+
+The guide commands and verification recipe use the signed v0.16.0 release.
+Installer URLs pin `c28e2256b5429250c27509600b6b27a625afd2ff`.
+Sample commands, the Langfuse checks and the manual verification ran on macOS
+arm64. The own-data blocks, which need Docker, ran on Linux amd64 in this
+change's CI; the evidence file names its machine.
+Four guides show new output. Dollar amounts now carry a dollar sign and two
+decimals, and what-if prices each request at the tier its prompt length falls in,
+using prices dated November 19, 2026. The other guides' output is unchanged.
+The [previous site evidence](https://github.com/llm-measurement/llm-measurement.github.io/tree/d65b508/evidence)
+still records the v0.14.1 commands.
+
+## Previous Fleetdiff v0.14.1, November 13, 2026
 
 The guide commands and verification recipe use the signed v0.14.1 release.
 Installer URLs pin `45f8d7aef43a88e1c24033a9f80c4a667f8dbad7`.

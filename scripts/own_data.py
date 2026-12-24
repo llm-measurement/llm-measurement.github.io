@@ -26,16 +26,16 @@ from release_cache import consumer_pin, read_url
 
 PAGES = ("index", "token-spike", "litellm-spend", "agent-spend", "session-budget", "cache-check", "cardinality",
          "traces-usage", "anomalies", "distinct-users", "tokenmaxxing", "row-coverage", "routing", "what-if", "security")
-FIXTURE_VERSION = "v0.14.1"
+FIXTURE_VERSION = "v0.16.0"
 # Must match the release source commit; installed binaries are checked against it.
-FIXTURE_COMMIT = "45f8d7aef43a88e1c24033a9f80c4a667f8dbad7"
+FIXTURE_COMMIT = "c28e2256b5429250c27509600b6b27a625afd2ff"
 FIXTURE_URL = "https://codeload.github.com/llm-measurement/fleetdiff/tar.gz/" + FIXTURE_COMMIT
 EXPORT_START = "2026-09-23T00:00:00Z"
 EXPORT_END = "2026-10-09T00:00:00Z"
 NATIVE_FIXTURE_END = datetime(2026, 11, 7, tzinfo=timezone.utc)
 SCAN_FIXTURE_AS_OF = datetime(2026, 11, 7, 14, 27, tzinfo=timezone.utc)
 EXPECTED = {
-    "agent-install": ("Verified", "fleetdiff v0.14.1 (" + FIXTURE_COMMIT + ")"),
+    "agent-install": ("Verified", "fleetdiff v0.16.0 (" + FIXTURE_COMMIT + ")"),
     "agent-own": ("agent-1 accounts for 62.5% of the net recorded increase (+200 of +320 tokens).",),
     "home-spend": ("Logged model requests:", "Who drove", "user-1:"),
     "home-traces": ("Your traces can fully answer 2 of 7 questions.",),
@@ -48,12 +48,12 @@ EXPECTED = {
     "litellm-export-file": ("Logged model requests: 70 -> 70.", "key-1:"),
     "litellm-native": ("Logged model requests: 70 -> 70.", "key-1:"),
     "litellm-native-env": ("Logged model requests: 70 -> 70.", "key-1:"),
-    "session-budget": ("3 of 4 sessions with complete recorded spend exceed the supplied USD 1.00 cap.",
-                       "Recorded USD: p50 1.10; p95 1.60; max 1.60 (n=4, exact nearest-rank).",
+    "session-budget": ("3 of 4 sessions with complete recorded spend exceed the supplied $1.00 cap.",
+                       "Recorded USD: p50 $1.10; p95 $1.60; max $1.60 (n=4, exact nearest-rank).",
                        "Above-cap sessions with no recorded session-budget rejection: 2."),
     "session-budget-install": ("Verified",),
-    "session-budget-native": ("3 of 4 sessions with complete recorded spend exceed the supplied USD 1.00 cap.",
-                       "Recorded USD: p50 1.10; p95 1.60; max 1.60 (n=4, exact nearest-rank).",
+    "session-budget-native": ("3 of 4 sessions with complete recorded spend exceed the supplied $1.00 cap.",
+                       "Recorded USD: p50 $1.10; p95 $1.60; max $1.60 (n=4, exact nearest-rank).",
                        "Above-cap sessions with no recorded session-budget rejection: 2.",
                        "session_budget recorded rejections: 1."),
     "spend-export": ("Exported request-level rows to ./litellm-export/spend.csv",),
@@ -69,7 +69,7 @@ EXPECTED = {
     "tokenmaxxing": ("Estimated distinct users: 3", "Recorded tokens: 4,800",
                      "user-1: [3,600, 3,600] tokens", "100.0% to 100.0%"),
     "row-coverage-export": ("Exported spend.csv and daily.csv in the new private output directory.",),
-    "row-coverage-install": ("Verified", "fleetdiff v0.14.1 (" + FIXTURE_COMMIT + ")"),
+    "row-coverage-install": ("Verified", "fleetdiff v0.16.0 (" + FIXTURE_COMMIT + ")"),
     "row-coverage-native": ("Spend-log row coverage (relative to LiteLLM daily request counts):",
                             "8 exported rows; 9 daily requests (8 successful, 1 failed); 1 missing row."),
     "row-coverage": ("Spend-log row coverage (relative to LiteLLM daily request counts):",
@@ -77,9 +77,9 @@ EXPECTED = {
     "row-coverage-export-files": ("Spend-log row coverage (relative to LiteLLM daily request counts):",
                      "2026-10-07 UTC: 8 exported rows; 9 daily requests (8 successful, 1 failed); 1 missing row."),
     "what-if-install": ("Verified",),
-    "what-if-native": ("$0.154400 -> $0.109398 to $0.147974", "Level 1, same work and output verbosity: $0.148703",
+    "what-if-native": ("$1.54 -> $1.49 at the same work and output length", "Level 1, same work and output verbosity: $1.49",
                         "Coverage: 3 observations priced; missing splits are excluded, never zero.", "missing split: 1"),
-    "what-if-reprice": ("$0.154400 -> $0.109398 to $0.147974", "Level 1, same work and output verbosity: $0.148703",
+    "what-if-reprice": ("$1.54 -> $1.49 at the same work and output length", "Level 1, same work and output verbosity: $1.49",
                         "Coverage: 3 observations priced; missing splits are excluded, never zero.", "missing split: 1"),
     "what-if-workload-map": (),
     "routing-export": ("Exported routing details to ./routing-export/spend.csv",),
@@ -777,7 +777,7 @@ def check(output, page=None):
                     assert result.returncode == block["exit"], (slug, block["id"], result.returncode, result.stderr)
                     for excerpt in EXPECTED[block["id"]]:
                         assert excerpt in result.stdout, (block["id"], excerpt, result.stdout)
-                    if "sh install-fleetdiff.sh v0.14.1" in block["text"]:
+                    if "sh install-fleetdiff.sh v0.16.0" in block["text"]:
                         record["installed_version"] = installed_version(fresh, env)
                     if block["id"] == "home-go":
                         assert "github.com/llm-measurement/llm-sketchkit v0.4.0" in (fresh / "measurement-go/go.mod").read_text()

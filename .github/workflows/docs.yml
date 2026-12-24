@@ -72,7 +72,7 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.26.12'
-      # https://raw.githubusercontent.com/llm-measurement/fleetdiff/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7/examples/litellm-spend/images.json
+      # https://raw.githubusercontent.com/llm-measurement/fleetdiff/c28e2256b5429250c27509600b6b27a625afd2ff/examples/litellm-spend/images.json
       - run: docker pull postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826
       # Published collector v0.10.1 and the Contrib 0.161.0 capture-recipe pin.
       - run: docker pull ghcr.io/llm-measurement/otelcol-genai-sketches@sha256:96f36843efd8705f336b1e7e96f72148cf186910a5f414628adec98d72e69571

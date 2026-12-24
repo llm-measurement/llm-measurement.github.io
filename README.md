@@ -4,7 +4,7 @@ Fourteen guides to LLM usage, with commands and output from released tools.
 An evidence page explains what can be shared and retained with summaries.
 A Studies section presents longer investigations with their reproducible evidence.
 
-All fleetdiff guides pin v0.14.1 for reproducibility. The home-page library installs
+All fleetdiff guides pin v0.16.0 for reproducibility. The home-page library installs
 pin llm-sketchkit v0.4.0; the existing Python guides retain v0.3.0. Collector
 configuration pins v0.10.1 and Helm chart 0.10.0. Historical evidence
 retains the versions and source revisions used for those measurements.
@@ -86,7 +86,7 @@ not a mock fallback. The fixture provisions the documented read-only role and
 tests both credential sources. No model calls are made.
 
 On a fresh machine, first populate the Docker cache with the exact PostgreSQL
-digest from the [released fixture image manifest](https://raw.githubusercontent.com/llm-measurement/fleetdiff/45f8d7aef43a88e1c24033a9f80c4a667f8dbad7/examples/litellm-spend/images.json).
+digest from the [released fixture image manifest](https://raw.githubusercontent.com/llm-measurement/fleetdiff/c28e2256b5429250c27509600b6b27a625afd2ff/examples/litellm-spend/images.json).
 CI runs this explicit preparation before the own-data check; the database
 runtime itself never pulls an image:
 
